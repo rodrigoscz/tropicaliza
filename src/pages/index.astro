@@ -1,4 +1,5 @@
 ---
+import "../styles/theme.css";
 import { LOCALES, CATEGORY_LABEL } from "../lib/locales";
 import { RULES_VERSION, MARKERS } from "../lib/rules";
 import { FIXTURES } from "../lib/fixtures";
@@ -17,8 +18,23 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
       name="description"
       content="Marca rioplatensismos, calcos y registros que no viajan entre locales del español, con sugerencias tropicalizadas."
     />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "dark" || t === "light")
+            document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      type="button"
+      aria-label="Cambiar tema"
+    >☾ oscuro</button>
     <main>
       <header class="hero">
         <img src="/nova-mark.svg" width="120" height="120" alt="Nova mark" />
@@ -116,6 +132,12 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
         </p>
         <p class="legend">
           Categorías: {categories.map((c) => CATEGORY_LABEL[c]).join(" · ")}
+        </p>
+        <p class="suite">
+          <img src="/nova-mark.svg" width="16" height="16" alt="" />
+          tropicaliza · parte de la suite «todo es lenguaje» ·
+          <a href="https://x.com/rodrigoscz_">@rodrigoscz_</a> ·
+          <a href="https://github.com/rodrigoscz/tropicaliza">repo</a>
         </p>
       </footer>
     </main>
@@ -230,14 +252,6 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
     </script>
 
     <style is:global>
-      :root {
-        --arena: #e7cda6;
-        --ink: #2e2117;
-        --brown: #7a5230;
-        --terra: #c46a2b;
-        --paper: #f4e6cf;
-        --line: #d9bd92;
-      }
       * {
         box-sizing: border-box;
       }
@@ -314,7 +328,7 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
       select,
       textarea {
         font: inherit;
-        background: #fff;
+        background: var(--field);
         color: var(--ink);
         border: 2px solid var(--line);
         border-radius: 6px;
@@ -438,7 +452,7 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
         letter-spacing: 0.05em;
       }
       td code {
-        background: rgba(46, 33, 23, 0.08);
+        background: var(--codebg);
         padding: 0.1rem 0.35rem;
         border-radius: 4px;
       }
@@ -493,23 +507,71 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
       code {
         font-family: inherit;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --arena: #0d1117;
-          --ink: #e7cda6;
-          --brown: #c9a978;
-          --paper: #161b22;
-          --line: #3a2f22;
-        }
-        select,
-        textarea {
-          background: #0b0f14;
-          color: var(--ink);
-        }
-        td code {
-          background: rgba(231, 205, 166, 0.1);
-        }
+      footer a {
+        color: var(--terra);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+      footer a:hover {
+        border-bottom-color: var(--terra);
+      }
+      .suite {
+        margin-top: 0.9rem;
+        opacity: 0.95;
+      }
+      .suite img {
+        vertical-align: -3px;
+        margin-right: 0.35rem;
+        image-rendering: pixelated;
+      }
+      .theme-toggle {
+        position: fixed;
+        top: 0.9rem;
+        right: 0.9rem;
+        font: inherit;
+        font-size: 0.8rem;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0.35rem 0.6rem;
+        cursor: pointer;
+        z-index: 10;
+      }
+      .theme-toggle:hover {
+        border-color: var(--terra);
+        color: var(--terra);
+      }
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--terra);
+        outline-offset: 2px;
       }
     </style>
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        function current() {
+          return (
+            document.documentElement.dataset.theme ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light")
+          );
+        }
+        function label() {
+          btn.textContent = current() === "dark" ? "☀ claro" : "☾ oscuro";
+        }
+        label();
+        btn.addEventListener("click", function () {
+          var next = current() === "dark" ? "light" : "dark";
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          label();
+        });
+      })();
+    </script>
   </body>
 </html>
