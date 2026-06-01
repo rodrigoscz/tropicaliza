@@ -1,0 +1,13 @@
+# build
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# env / keys (BYO-key never gets committed)
+.env
+.env.*
+
+# os
+.DS_Store
