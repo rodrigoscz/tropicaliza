@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./brand/nova-mark.svg" width="170" alt="Nova mark" />
+  <img src="./brand/nova-mark-badge.svg" width="170" alt="Nova mark" />
 </p>
 
 <h1 align="center">tropicaliza</h1>
