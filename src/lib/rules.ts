@@ -3,7 +3,7 @@ import type { Category, Locale } from "./locales";
 // Versioned rule set. Bump RULES_VERSION on every editorial change so a flag
 // is always traceable to a known dictionary. The human owns the criteria; the
 // engine just applies it.
-export const RULES_VERSION = "2026.06.1";
+export const RULES_VERSION = "2026.06.2";
 
 export interface Marker {
   id: string;
@@ -253,6 +253,22 @@ export const MARKERS: Marker[] = [
     forms: ["che"],
     origin: ["ES-AR"],
     why: "Vocativo/muletilla rioplatense. En copy formal se elimina.",
+    replace: allDest(null, null, null),
+  },
+  {
+    id: "mul-re",
+    category: "muletilla",
+    forms: ["re"],
+    origin: ["ES-AR"],
+    why: "Intensificador coloquial ('re bueno'). Solo-aviso: 're' también aparece como 'Re:' en asuntos o como nota musical, no se reemplaza solo.",
+    replace: allDest(null, null, null),
+  },
+  {
+    id: "mul-de-una",
+    category: "muletilla",
+    forms: ["de una"],
+    origin: ["ES-AR"],
+    why: "Coloquial por 'enseguida / claro'. Solo-aviso: 'de una vez/manera/forma' es válido, no se reemplaza solo.",
     replace: allDest(null, null, null),
   },
   {

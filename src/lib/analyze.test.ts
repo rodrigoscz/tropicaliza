@@ -52,12 +52,22 @@ test("solo-aviso preserves the original word in the tropicalized output", () => 
   assert.match(r.tropicalized, /remover/);
 });
 
-// --- removed / renamed markers ------------------------------------------
+// --- restored as flag-only (hybrid-safe) --------------------------------
 
-test("removed markers no longer fire", () => {
-  const r = ids("Está re bueno y de una lo hago", "ES-AR", "ES-ES");
-  assert.ok(!r.includes("mul-re"));
-  assert.ok(!r.includes("mul-de-una"));
+test("mul-re fires as flag-only and keeps the original word", () => {
+  const r = analyze("Está re bueno", "ES-AR", "ES-ES");
+  const f = r.findings.find((x) => x.markerId === "mul-re");
+  assert.ok(f, "mul-re should fire");
+  assert.equal(f!.replacement, null, "mul-re must not auto-replace");
+  assert.match(r.tropicalized, /re bueno/);
+});
+
+test("mul-de-una fires as flag-only and keeps the original phrase", () => {
+  const r = analyze("De una lo hago", "ES-AR", "ES-ES");
+  const f = r.findings.find((x) => x.markerId === "mul-de-una");
+  assert.ok(f, "mul-de-una should fire");
+  assert.equal(f!.replacement, null, "mul-de-una must not auto-replace");
+  assert.match(r.tropicalized, /De una/);
 });
 
 test("'dale' is now mul-dale (muletilla), not voseo-imperativo-deci", () => {

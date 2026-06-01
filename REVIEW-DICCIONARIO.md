@@ -1,94 +1,92 @@
-# Review del diccionario · tropicaliza
+# Diccionario de marcadores · tropicaliza
 
-Reglas `2026.06.0` · 41 markers · fuente: `src/lib/rules.ts`
+Reglas `2026.06.2` · 40 markers · fuente: `src/lib/rules.ts`
 
-Para tu review editorial. Marcá cada fila en la columna **decisión**: `keep`, `editar` o `borrar`.
 Una regla solo dispara cuando el término es nativo del **origen** y NO del **destino**.
-Sugerencia compacta: `ES`=ES-ES · `MX`=ES-MX · `neu`=ES-neutro · `(sacar)`=sin reemplazo, se reescribe a mano.
+Sugerencia compacta: `ES`=ES-ES · `MX`=ES-MX · `neu`=ES-neutro.
 
-## Voseo (13)
+**Estado** de cada marker (decisión "híbrido seguro"):
 
-| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | decisión |
+- **activo**: detecta y propone reemplazo en la versión tropicalizada.
+- **solo-aviso**: detecta y resalta, pero NO reemplaza solo. Doble sentido válido según contexto; el reemplazo queda a criterio del humano.
+- **strip**: detecta y resalta para sacar del copy (registro ofensivo o vocativo). Se reescribe a mano.
+
+## Voseo (11)
+
+| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| voseo-sos | sos | AR | eres | Voseo: 2ª persona rioplatense. El destino tutea. | "Vos sos el que decide" | editar |
-| voseo-tenes | tenés, tenes | AR | tienes | Conjugación voseante. | "Tenés todo listo" | editar |
-| voseo-queres | querés, queres | AR | quieres | Conjugación voseante. | "Si querés, probá" | editar |
-| voseo-podes | podés, podes | AR | puedes | Conjugación voseante. | "Podés cancelar cuando quieras" | editar |
-| voseo-sabes-vos | sabés | AR | sabes | Conjugación voseante. | "Ya sabés cómo va" | editar |
-| voseo-haces | hacés, haces | AR | haces | Conjugación voseante. | "Hacés clic y listo" | editar |
-| voseo-decis | decís | AR | dices | Conjugación voseante. | "Vos decís que sí" | editar |
-| voseo-vos | vos | AR | tú | Pronombre voseante. El informal del destino es 'tú'. | "Esto lo armás vos" | editar |
-| voseo-imperativo-mira | mirá | AR | mira | Imperativo voseante (aguda). | "Mirá los reportes" | editar |
-| voseo-imperativo-fijate | fijate, fijáte | AR | fíjate | Imperativo voseante. | "Fijate el precio" | editar |
-| voseo-imperativo-veni | vení | AR | ven | Imperativo voseante. | "Vení a probarlo" | editar |
-| voseo-imperativo-deci (dale) | dale | AR | ES: vale · MX: órale · neu: de acuerdo | Muletilla de asentimiento rioplatense. | "Dale, lo vemos" | editar |
+| voseo-sos | sos | AR | eres | Voseo: 2ª persona rioplatense. El destino tutea. | "Vos sos el que decide" | activo |
+| voseo-tenes | tenés, tenes | AR | tienes | Conjugación voseante. | "Tenés todo listo" | activo |
+| voseo-queres | querés, queres | AR | quieres | Conjugación voseante. | "Si querés, probá" | activo |
+| voseo-podes | podés, podes | AR | puedes | Conjugación voseante. | "Podés cancelar cuando quieras" | activo |
+| voseo-sabes-vos | sabés | AR | sabes | Conjugación voseante. | "Ya sabés cómo va" | activo |
+| voseo-haces | hacés, haces | AR | haces | Conjugación voseante. | "Hacés clic y listo" | activo |
+| voseo-decis | decís | AR | dices | Conjugación voseante. | "Vos decís que sí" | activo |
+| voseo-vos | vos | AR | tú | Pronombre voseante. El informal del destino es 'tú'. | "Esto lo armás vos" | activo |
+| voseo-imperativo-mira | mirá | AR | mira | Imperativo voseante (aguda). | "Mirá los reportes" | activo |
+| voseo-imperativo-fijate | fijate, fijáte | AR | fíjate | Imperativo voseante. | "Fijate el precio" | activo |
+| voseo-imperativo-veni | vení | AR | ven | Imperativo voseante. | "Vení a probarlo" | activo |
 
-## Léxico (17)
+## Léxico (15)
 
-| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | decisión |
+| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| lex-laburo | laburo, laburos | AR | trabajo | Léxico rioplatense para 'trabajo'. | "Mi laburo es ese" | editar |
-| lex-laburar | laburar, laburás, laburando | AR | trabajar | Verbo rioplatense para 'trabajar'. | "Para laburar tranquilo" | editar |
-| lex-quilombo | quilombo | AR | ES: lío · MX: desorden · neu: caos | Léxico rioplatense; puede leerse vulgar fuera de AR. | "Se armó un quilombo" | editar |
-| lex-pibe | pibe, pibes, piba, pibas | AR | ES: chaval · MX: chavo · neu: chico | Léxico rioplatense para 'chico/joven'. | "Un pibe lo usó" | editar |
-| lex-guita | guita | AR | ES: pasta · MX: lana · neu: dinero | Léxico rioplatense informal por 'dinero'. | "Junté la guita" | editar |
-| lex-plata | plata | AR | dinero | 'Plata' como dinero suena americano en España. | "Ahorrás plata" | editar |
-| lex-copado | copado, copada, groso, grosa, bárbaro, bárbara | AR | ES: genial · MX: padre · neu: genial | Adjetivo de aprobación rioplatense. | "Está re copado" | editar |
-| lex-birra | birra, birras | AR | cerveza | Coloquialismo por 'cerveza'. | "Unas birras frías" | editar |
-| lex-frutilla | frutilla, frutillas | AR | fresa | Americanismo léxico. | "Sabor frutilla" | editar |
-| lex-remera | remera, remeras | AR | ES: camiseta · MX: playera · neu: camiseta | Americanismo léxico para 'camiseta'. | "Esta remera negra" | editar |
-| lex-celular | celular, celulares | AR, MX | ES: móvil · neu: teléfono | En España el término es 'móvil'. | "Desde tu celular" | editar |
-| lex-computadora | computadora, computadoras | AR, MX | ES: ordenador · neu: computadora | En España es 'ordenador'. | "Abrí la computadora" | editar |
-| lex-auto | auto | AR | ES: coche · MX: carro · neu: auto | En España lo habitual es 'coche'. | "Llaves del auto" | editar |
-| mx-chido | chido, chida, padrísimo | MX | genial | Léxico mexicano de aprobación. | "Está bien chido" | editar |
-| mx-lana | lana | MX | dinero | Coloquialismo mexicano por 'dinero'. | "Hacer lana rápido" | editar |
+| lex-laburo | laburo, laburos | AR | trabajo | Léxico rioplatense para 'trabajo'. | "Mi laburo es ese" | activo |
+| lex-laburar | laburar, laburás, laburando | AR | trabajar | Verbo rioplatense para 'trabajar'. | "Para laburar tranquilo" | activo |
+| lex-quilombo | quilombo | AR | ES: lío · MX: desorden · neu: caos | Léxico rioplatense; puede leerse vulgar fuera de AR. | "Se armó un quilombo" | activo |
+| lex-pibe | pibe, pibes, piba, pibas | AR | ES: chaval · MX: chavo · neu: chico | Léxico rioplatense para 'chico/joven'. | "Un pibe lo usó" | activo |
+| lex-guita | guita | AR | ES: pasta · MX: lana · neu: dinero | Léxico rioplatense informal por 'dinero'. | "Junté la guita" | activo |
+| lex-plata | plata | AR | dinero | 'Plata' como dinero suena americano en España. Guard `skipPrev:["de"]` salta "de plata" (metal). | "Ahorrás plata" | activo |
+| lex-copado | copado, copada, groso, grosa | AR | ES: genial · MX: padre · neu: genial | Adjetivo de aprobación rioplatense. | "Está copado el laburo" | activo |
+| lex-birra | birra, birras | AR | cerveza | Coloquialismo por 'cerveza'. | "Unas birras frías" | activo |
+| lex-frutilla | frutilla, frutillas | AR | fresa | Americanismo léxico. | "Sabor frutilla" | activo |
+| lex-remera | remera, remeras | AR | ES: camiseta · MX: playera · neu: camiseta | Americanismo léxico para 'camiseta'. | "Esta remera negra" | activo |
+| lex-celular | celular, celulares | AR, MX | ES: móvil · neu: teléfono | En España el término es 'móvil'. | "Desde tu celular" | activo |
+| lex-computadora | computadora, computadoras | AR, MX | ES: ordenador · neu: computadora | En España es 'ordenador'. | "Abrí la computadora" | activo |
+| lex-auto | auto | AR | ES: coche · MX: carro · neu: auto | En España lo habitual es 'coche'. | "Llaves del auto" | activo |
+| mx-chido | chido, chida, padrísimo | MX | genial | Léxico mexicano de aprobación. | "Está bien chido" | activo |
+| mx-lana | lana | MX | dinero | Coloquialismo mexicano por 'dinero'. Guard `skipPrev:["de"]` salta "de lana" (oveja). | "Hacer lana rápido" | activo |
 
 ## Calcos / anglicismos (4)
 
-| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | decisión |
+| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| calco-aplicar-para | aplicar para, aplicá para, aplica para | AR, MX, neu | solicitar | Calco de 'apply for'. En español pleno: 'solicitar' / 'postularse a'. | "Aplicar para el puesto" | editar |
-| calco-remover | remover, remové, remueve | AR, MX, neu | eliminar | Calco de 'remove'. 'Remover' es agitar, no quitar. | "Remover el usuario" | editar |
-| calco-soportar | soporta, soportar, soportamos | AR, MX, neu | ES/MX: admite · neu: es compatible con | Calco de 'support'. 'Soportar' es aguantar. | "El plan soporta webhooks" | editar |
-| calco-libreria | librería | AR, MX, neu | biblioteca | Calco de 'library' (software). 'Librería' es la tienda de libros. | "Importá la librería" | keep |
+| calco-aplicar-para | aplicar para, aplicá para, aplica para | AR, MX, neu | solicitar | Calco de 'apply for'. En español pleno: 'solicitar' / 'postularse a'. | "Aplicar para el puesto" | activo |
+| calco-remover | remover, remové, remueve | AR, MX, neu | (marca, no reemplaza) | Solo es calco si significa 'quitar'. 'Remover' como agitar es correcto. | "Remover el usuario" | solo-aviso |
+| calco-soportar | soporta, soportar, soportamos | AR, MX, neu | (marca, no reemplaza) | Solo es calco en el 'support' informático. 'Soportar' como aguantar es correcto. | "El plan soporta webhooks" | solo-aviso |
+| calco-libreria | librería | AR, MX, neu | (marca, no reemplaza) | Solo es calco en software ('library'). 'Librería' como tienda de libros es correcto. | "Importá la librería" | solo-aviso |
 
 ## Registro (informal / ofensivo) (3)
 
-| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | decisión |
+| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| reg-boludo | boludo, boluda, boludos, boludez | AR | (sacar) | Muy informal y potencialmente ofensivo fuera de AR. | "No seas boludo" | borrar |
-| reg-pelotudo | pelotudo, pelotuda, pelotudez | AR | (sacar) | Insulto rioplatense. No va en copy público. | "Qué pelotudez" | borrar |
-| reg-concha | concha | ES, MX, neu | (sacar) | En el Río de la Plata 'concha' es vulgar (genital). | "La concha de la tortuga" | borrar |
+| reg-boludo | boludo, boluda, boludos, boludez | AR | (sacar, manual) | Muy informal y potencialmente ofensivo fuera de AR. | "No seas boludo" | strip |
+| reg-pelotudo | pelotudo, pelotuda, pelotudez | AR | (sacar, manual) | Insulto rioplatense. No va en copy público. | "Qué pelotudez" | strip |
+| reg-concha | concha | ES, MX, neu | (sacar, manual) | En el Río de la Plata 'concha' es vulgar (genital). | "La concha de la tortuga" | strip |
 
-## Muletillas (4)
+## Muletillas (7)
 
-| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | decisión |
+| marker | formas | origen | sugerencia | por qué no pega | ejemplo real | estado |
 | --- | --- | --- | --- | --- | --- | --- |
-| mul-che | che | AR | (sacar) | Vocativo/muletilla rioplatense. En copy formal se elimina. | "Che, mirá esto" | borrar |
-| mul-re | re | AR | muy | Intensificador coloquial ('re bueno'). | "Está re bueno" | keep |
-| mul-posta | posta | AR | de verdad | Coloquialismo por 'en serio / de verdad'. | "Posta que anda" | editar |
-| mul-de-una | de una | AR | enseguida | Coloquialismo por 'enseguida / claro'. | "De una, lo hago" | editar |
-| mx-orale | órale, orale | MX | (sacar) | Muletilla mexicana. En copy formal se elimina. | "Órale, vamos" | borrar |
-| mx-neta | neta | MX | la verdad | Coloquialismo mexicano por 'la verdad'. | "La neta no sé" | editar |
+| mul-che | che | AR | (sacar, manual) | Vocativo/muletilla rioplatense. En copy formal se elimina. | "Che, mirá esto" | strip |
+| mul-dale | dale | AR | (marca, no reemplaza) | 'Dale' como asentimiento, pero 'dale al botón' / 'dale un respiro' son legítimos. | "Dale, lo vemos" | solo-aviso |
+| mul-re | re | AR | (marca, no reemplaza) | Intensificador ('re bueno'), pero 're' es también 'Re:' o nota musical. | "Está re bueno" | solo-aviso |
+| mul-de-una | de una | AR | (marca, no reemplaza) | Coloquial por 'enseguida', pero 'de una vez/manera/forma' es válido. | "De una, lo hago" | solo-aviso |
+| mul-posta | posta | AR | de verdad | Coloquialismo por 'en serio / de verdad'. | "Posta que anda" | activo |
+| mx-orale | órale, orale | MX | (sacar, manual) | Muletilla mexicana. En copy formal se elimina. | "Órale, vamos" | strip |
+| mx-neta | neta | MX | (marca, no reemplaza) | Slang ('la verdad') solo si no es el sentido contable ('ganancia neta'). | "La neta no sé" | solo-aviso |
 
 ---
 
-## Sospechosos de falso positivo
+## Cómo se resuelven los homógrafos
 
-Estos disparan por forma exacta pero la misma palabra tiene un sentido legítimo en otro contexto.
-El motor es solo léxico (sin análisis sintáctico), así que no distingue acepción. Candidatos a afinar o borrar:
+El motor es solo léxico (sin análisis sintáctico), así que una palabra con doble sentido válido no se puede reemplazar a ciegas. Dos mecanismos lo cubren:
 
-| marker | el caso que me preocupa | severidad |
-| --- | --- | --- |
-| **lex-plata** | "plata" también es el **metal** (silver). "anillo de plata" → "anillo de dinero". Choca con joyería, química, color. | alta |
-| **mx-lana** | "lana" también es **lana de oveja**. "suéter de lana" → "suéter de dinero". | alta |
-| **voseo-imperativo-deci (dale)** | "dale" es además **dar + le** legítimo en todo el español: "dale un respiro", "dale al botón". Se marca siempre. | alta |
-| **mx-neta** | "neta" es el femenino de **neto**: "ganancia neta", "tarifa neta". Choca con finanzas. | alta |
-| **calco-soportar** | "soportar" como **aguantar** es correcto: "no soporta el calor", "soporta hasta 100 kg". Solo es calco en sentido informático. | media-alta |
-| **calco-remover** | "remover" como **agitar** es correcto: "remover la salsa", "remover la tierra". Solo es calco en sentido 'quitar'. | media-alta |
-| **lex-auto** | "auto" es también el **fallo judicial** ("auto de procesamiento") y se entiende en España. En copy general suele ser el coche, pero el sentido legal existe. | media |
-| **mul-re** | "re" suelto: en asuntos de mail "Re:", como nota musical, o cortes de texto. Standalone es raro pero el reemplazo a "muy" puede sorprender. | media |
-| **voseo-vos** | "vos" reverencial/arcaico existe en España ("vos, majestad") y en textos religiosos. En copy moderno casi nunca, pero no es 100% AR. | baja |
-| **reg-concha** | "Concha" es **nombre propio** de mujer (Concepción) en España. El flag es útil igual (avisa del doble sentido), pero conviene saberlo. | baja |
+- **Guard de contexto (`skipPrev`)**: si la palabra anterior está en la lista, el match se salta. Hoy aplica a `lex-plata` y `mx-lana` con `["de"]`, para no marcar "anillo **de** plata" (metal) ni "suéter **de** lana" (oveja). El sentido "dinero" ("la plata", "junté la lana") sigue disparando.
+- **Solo-aviso (`replace: null`)**: el marker resalta el término pero deja el texto intacto en la versión tropicalizada. Cubre los calcos que solo lo son en un sentido (`remover`, `soportar`, `librería`), la slang contable (`neta`), y las muletillas con uso legítimo (`dale`, `re`, `de una`). El humano decide.
 
-Mi lectura: los cuatro de severidad **alta** (plata, lana, dale, neta) son los que más ensucian si el texto no es de marketing puro. Para resolverlos bien hace falta contexto (palabra siguiente/anterior) o pasar esos casos al modo LLM opcional. Por ahora los dejé porque en copy de producto pegan más veces de las que fallan, pero son tus primeros candidatos a editar.
+## Resumen por estado
+
+- **activo** (reemplaza): 28
+- **solo-aviso** (marca, no reemplaza): 7
+- **strip** (sacar, manual): 5
