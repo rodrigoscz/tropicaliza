@@ -3,7 +3,7 @@ import type { Category, Locale } from "./locales";
 // Versioned rule set. Bump RULES_VERSION on every editorial change so a flag
 // is always traceable to a known dictionary. The human owns the criteria; the
 // engine just applies it.
-export const RULES_VERSION = "2026.06.0";
+export const RULES_VERSION = "2026.06.1";
 
 export interface Marker {
   id: string;
@@ -21,6 +21,10 @@ export interface Marker {
   replace: Partial<Record<Locale, string | null>>;
   // Optional per-destination override of `why`.
   whyByDest?: Partial<Record<Locale, string>>;
+  // If the word immediately before a match (lowercased) is in this list, the
+  // match is skipped. Cheap context guard for homographs (e.g. "de plata"
+  // the metal vs "la plata" the money).
+  skipPrev?: string[];
 }
 
 // Helpers to keep the table readable.
@@ -121,15 +125,12 @@ export const MARKERS: Marker[] = [
     replace: allDest("ven", "ven", "ven"),
   },
   {
-    id: "voseo-imperativo-deci",
-    category: "voseo",
+    id: "mul-dale",
+    category: "muletilla",
     forms: ["dale"],
     origin: ["ES-AR"],
-    why: "Muletilla de asentimiento rioplatense.",
-    replace: allDest("vale", "órale", "de acuerdo"),
-    whyByDest: {
-      "ES-ES": "En España el asentimiento informal es 'vale'.",
-    },
+    why: "'Dale' como asentimiento rioplatense, pero 'dale al botón' o 'dale un respiro' son legítimos. Marcado para revisión, sin reemplazo automático.",
+    replace: allDest(null, null, null),
   },
 
   // ---------------------------------------------------------------- léxico AR
@@ -180,6 +181,7 @@ export const MARKERS: Marker[] = [
     origin: ["ES-AR"],
     why: "'Plata' como dinero suena americano en España.",
     replace: allDest("dinero", "dinero", "dinero"),
+    skipPrev: ["de"],
     whyByDest: {
       "ES-MX": "En México 'dinero' es más neutro que 'plata' para copy.",
     },
@@ -187,7 +189,7 @@ export const MARKERS: Marker[] = [
   {
     id: "lex-copado",
     category: "lexico",
-    forms: ["copado", "copada", "groso", "grosa", "bárbaro", "bárbara"],
+    forms: ["copado", "copada", "groso", "grosa"],
     origin: ["ES-AR"],
     why: "Adjetivo de aprobación rioplatense.",
     replace: allDest("genial", "padre", "genial"),
@@ -254,28 +256,12 @@ export const MARKERS: Marker[] = [
     replace: allDest(null, null, null),
   },
   {
-    id: "mul-re",
-    category: "muletilla",
-    forms: ["re"],
-    origin: ["ES-AR"],
-    why: "Intensificador coloquial ('re bueno'). En el destino: 'muy'.",
-    replace: allDest("muy", "muy", "muy"),
-  },
-  {
     id: "mul-posta",
     category: "muletilla",
     forms: ["posta"],
     origin: ["ES-AR"],
     why: "Coloquialismo por 'en serio / de verdad'.",
     replace: allDest("de verdad", "de verdad", "de verdad"),
-  },
-  {
-    id: "mul-de-una",
-    category: "muletilla",
-    forms: ["de una"],
-    origin: ["ES-AR"],
-    why: "Coloquialismo por 'enseguida / claro'.",
-    replace: allDest("enseguida", "enseguida", "enseguida"),
   },
 
   // ---------------------------------------------------------------- registro
@@ -321,24 +307,24 @@ export const MARKERS: Marker[] = [
     category: "calco",
     forms: ["remover", "remové", "remueve"],
     origin: ["ES-AR", "ES-MX", "ES-neutro"],
-    why: "Calco de 'remove'. 'Remover' es agitar, no quitar.",
-    replace: allDest("eliminar", "eliminar", "eliminar"),
+    why: "Solo es calco si significa 'quitar' ('remover el usuario'). 'Remover' como agitar ('remover la salsa') es correcto. Marcado para revisión, sin reemplazo automático.",
+    replace: allDest(null, null, null),
   },
   {
     id: "calco-soportar",
     category: "calco",
     forms: ["soporta", "soportar", "soportamos"],
     origin: ["ES-AR", "ES-MX", "ES-neutro"],
-    why: "Calco de 'support'. En español 'soportar' es aguantar.",
-    replace: allDest("admite", "admite", "es compatible con"),
+    why: "Solo es calco si significa el 'support' informático ('el plan soporta webhooks'). 'Soportar' como aguantar ('no soporta el calor') es correcto. Marcado para revisión, sin reemplazo automático.",
+    replace: allDest(null, null, null),
   },
   {
     id: "calco-libreria",
     category: "calco",
     forms: ["librería"],
     origin: ["ES-AR", "ES-MX", "ES-neutro"],
-    why: "Calco de 'library' (software). 'Librería' es la tienda de libros.",
-    replace: allDest("biblioteca", "biblioteca", "biblioteca"),
+    why: "Solo es calco en software ('library'). 'Librería' como tienda de libros es correcto. Marcado para revisión, sin reemplazo automático.",
+    replace: allDest(null, null, null),
   },
 
   // ---------------------------------------------------------------- léxico MX
@@ -364,8 +350,8 @@ export const MARKERS: Marker[] = [
     category: "muletilla",
     forms: ["neta"],
     origin: ["ES-MX"],
-    why: "Coloquialismo mexicano por 'la verdad'.",
-    replace: allDest("la verdad", "la verdad", "la verdad"),
+    why: "Solo es slang ('la verdad') si no es el sentido contable ('ganancia neta', 'tarifa neta'). Marcado para revisión, sin reemplazo automático.",
+    replace: allDest(null, null, null),
   },
   {
     id: "mx-lana",
@@ -374,5 +360,6 @@ export const MARKERS: Marker[] = [
     origin: ["ES-MX"],
     why: "Coloquialismo mexicano por 'dinero'.",
     replace: allDest("dinero", "dinero", "dinero"),
+    skipPrev: ["de"],
   },
 ];

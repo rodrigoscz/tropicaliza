@@ -45,6 +45,14 @@ function fires(marker: Marker, source: Locale, dest: Locale): boolean {
   return marker.origin.includes(source) && !marker.origin.includes(dest);
 }
 
+// Lowercased word immediately before `index`, or "" if none. Used by the
+// skipPrev context guard.
+const PREV_WORD = /([\p{L}\p{N}]+)[^\p{L}\p{N}]*$/u;
+function prevWord(text: string, index: number): string {
+  const m = PREV_WORD.exec(text.slice(0, index));
+  return m ? m[1].toLowerCase() : "";
+}
+
 function applyCase(original: string, replacement: string): string {
   if (original.length === 0) return replacement;
   const first = original[0];
@@ -68,6 +76,13 @@ export function analyze(
       re.lastIndex = 0;
       let m: RegExpExecArray | null;
       while ((m = re.exec(text)) !== null) {
+        if (m[0].length === 0) {
+          re.lastIndex++; // safety against zero-width
+          continue;
+        }
+        if (marker.skipPrev && marker.skipPrev.includes(prevWord(text, m.index))) {
+          continue;
+        }
         const why = marker.whyByDest?.[dest] ?? marker.why;
         const replacement = marker.replace[dest] ?? null;
         raw.push({
@@ -79,7 +94,6 @@ export function analyze(
           why,
           replacement,
         });
-        if (m[0].length === 0) re.lastIndex++; // safety against zero-width
       }
     }
   }
