@@ -5,6 +5,16 @@ import { RULES_VERSION, MARKERS } from "../lib/rules";
 import { FIXTURES } from "../lib/fixtures";
 
 const categories = [...new Set(MARKERS.map((m) => m.category))];
+
+// Astro rewrites its own bundled assets for `base`, but not paths written
+// literally in the markup, so these have to go through BASE_URL.
+const mark = `${import.meta.env.BASE_URL}nova-mark-badge.svg`;
+
+const title = "tropicaliza · lint de locale para español";
+const description =
+  "Marca rioplatensismos, calcos y registros que no viajan entre locales del español, con sugerencias tropicalizadas.";
+const canonical = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const ogImage = new URL("/og.png", Astro.site).href;
 ---
 
 <!doctype html>
@@ -12,12 +22,24 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/nova-mark-badge.svg" />
-    <title>tropicaliza · lint de locale para español</title>
-    <meta
-      name="description"
-      content="Marca rioplatensismos, calcos y registros que no viajan entre locales del español, con sugerencias tropicalizadas."
-    />
+    <link rel="icon" type="image/svg+xml" href={mark} />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="todo es lenguaje" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@rodrigoscz_" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <script is:inline>
       (function () {
         try {
@@ -37,7 +59,7 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
     >☾ oscuro</button>
     <main>
       <header class="hero">
-        <img src="/nova-mark-badge.svg" width="120" height="120" alt="Nova mark" />
+        <img src={mark} width="120" height="120" alt="Nova mark" />
         <h1>tropicaliza</h1>
         <p class="thesis">El español no es uno solo. Tu copy tampoco.</p>
         <p class="sub">
@@ -134,7 +156,7 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
           Categorías: {categories.map((c) => CATEGORY_LABEL[c]).join(" · ")}
         </p>
         <p class="suite">
-          <img src="/nova-mark-badge.svg" width="16" height="16" alt="" />
+          <img src={mark} width="16" height="16" alt="" />
           tropicaliza · parte de la suite «todo es lenguaje» ·
           <a href="https://x.com/rodrigoscz_">@rodrigoscz_</a> ·
           <a href="https://github.com/rodrigoscz/tropicaliza">repo</a>
