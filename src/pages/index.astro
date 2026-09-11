@@ -10,11 +10,50 @@ const categories = [...new Set(MARKERS.map((m) => m.category))];
 // literally in the markup, so these have to go through BASE_URL.
 const mark = `${import.meta.env.BASE_URL}nova-mark-badge.svg`;
 
-const title = "tropicaliza · lint de locale para español";
+// Title and description use the words people search for, not the builder's
+// jargon. "linter de locale" has no search volume; "traducir argentino a
+// español" has about 1,200 monthly searches between Spain and Mexico
+// (DataForSEO, September 2026), and it is exactly what this tool does.
+const title = "Traducir argentino a español con criterio · tropicaliza";
 const description =
-  "Marca rioplatensismos, calcos y registros que no viajan entre locales del español, con sugerencias tropicalizadas.";
+  "Pegá un texto rioplatense y tropicaliza marca el voseo, las palabras argentinas y los calcos que no viajan a España, México o español neutro.";
 const canonical = new URL(import.meta.env.BASE_URL, Astro.site).href;
 const ogImage = new URL("/og.png", Astro.site).href;
+const home = new URL("/", Astro.site).href;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "tropicaliza",
+      url: canonical,
+      description,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requiere JavaScript",
+      inLanguage: "es",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@type": "Person", name: "Rodrigo Sánchez", url: home },
+      sameAs: ["https://github.com/rodrigoscz/tropicaliza"],
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Rodrigo Sánchez", item: home },
+        { "@type": "ListItem", position: 2, name: "tropicaliza", item: canonical },
+      ],
+    },
+  ],
+};
+
+// Only tools that are live. Linking a tool that 404s would be an internal
+// broken link.
+const suite = [
+  { name: "tres-lenguas", href: "/tres-lenguas/", tagline: "Un audit web, tres lentes." },
+  { name: "nav-sense", href: "/nav-sense/", tagline: "La navegación también comunica." },
+];
 ---
 
 <!doctype html>
@@ -40,6 +79,8 @@ const ogImage = new URL("/og.png", Astro.site).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <script is:inline>
       (function () {
         try {
@@ -58,9 +99,18 @@ const ogImage = new URL("/og.png", Astro.site).href;
       aria-label="Cambiar tema"
     >☾ oscuro</button>
     <main>
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">novasanchez.com</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">tropicaliza</span>
+      </nav>
+
       <header class="hero">
-        <img src={mark} width="120" height="120" alt="Nova mark" />
-        <h1>tropicaliza</h1>
+        <img src={mark} width="120" height="120" alt="" />
+        <h1>
+          <span class="h1-brand">tropicaliza</span>
+          <span class="h1-sub">Traducir argentino a español, con criterio</span>
+        </h1>
         <p class="thesis">El español no es uno solo. Tu copy tampoco.</p>
         <p class="sub">
           Pegá un texto, elegí origen y destino, y mirá qué no pega en el otro
@@ -146,6 +196,93 @@ const ogImage = new URL("/og.png", Astro.site).href;
           <button id="download-md" class="ghost">Descargar .md</button>
         </div>
       </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title">De rioplatense a España, México o español neutro</h2>
+        <p>
+          Un texto escrito en Buenos Aires puede estar impecable y aun así sonar
+          raro en Madrid o en Ciudad de México. No por errores, sino por el
+          <strong>voseo</strong>, por palabras argentinas que allá significan
+          otra cosa o no significan nada, y por calcos del inglés que cada
+          variante resolvió a su manera. tropicaliza lee tu texto rioplatense,
+          marca cada término que no viaja y te propone la alternativa para el
+          mercado de destino.
+        </p>
+        <p>No reemplaza a un editor: le muestra dónde mirar.</p>
+
+        <h2>Qué detecta</h2>
+        <ul class="about-list">
+          <li>
+            <strong>Voseo</strong> frente al tuteo: <code>sos</code> por
+            <code>eres</code>, <code>tenés</code> por <code>tienes</code>,
+            <code>mirá</code> por <code>mira</code>.
+          </li>
+          <li>
+            <strong>Léxico regional</strong>: <code>laburar</code>,
+            <code>guita</code>, <code>frutilla</code> y otras palabras
+            argentinas que en España o en México se dicen distinto.
+          </li>
+          <li>
+            <strong>Calcos y anglicismos</strong>: <code>aplicar para</code> por
+            <code>solicitar</code>, <code>remover</code> por
+            <code>eliminar</code>, <code>librería</code> cuando se quiere decir
+            <code>biblioteca</code>.
+          </li>
+          <li>
+            <strong>Registro</strong> informal u ofensivo fuera de su región,
+            que se marca para sacar.
+          </li>
+          <li>
+            <strong>Muletillas</strong> como <code>che</code>, <code>re</code> o
+            <code>posta</code>.
+          </li>
+        </ul>
+
+        <h2>Cómo se usa</h2>
+        <ol class="about-list">
+          <li>Elegí la variante de origen y la de destino.</li>
+          <li>Pegá tu texto o probá con uno de los ejemplos.</li>
+          <li>
+            Tocá <strong>Tropicalizar</strong>. Vas a ver el texto con cada marca
+            resaltada, una tabla con el término, por qué no pega y qué poner en
+            su lugar, y la versión adaptada lista para exportar en markdown.
+          </li>
+        </ol>
+
+        <h2>Cómo decide qué marcar</h2>
+        <p>
+          Una regla solo se activa cuando el término es propio de la variante de
+          origen y no de la de destino. Si origen y destino son la misma
+          variante, no marca nada. El criterio lo define una persona, no un
+          modelo: las reglas están versionadas en el repositorio y cualquiera
+          puede auditarlas.
+        </p>
+        <p>
+          Todo corre en tu navegador. El texto que pegás no se envía a ningún
+          servidor.
+        </p>
+
+        <h2>Variantes soportadas</h2>
+        <p>
+          Español rioplatense de Argentina, español de España, español de México
+          y español neutro.
+        </p>
+      </section>
+
+      <nav class="suite-nav" aria-labelledby="suite-nav-title">
+        <h2 id="suite-nav-title">Otras herramientas de la suite «todo es lenguaje»</h2>
+        <ul>
+          {
+            suite.map((tool) => (
+              <li>
+                <a href={tool.href}>{tool.name}</a>
+                <span>{tool.tagline}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="suite-home"><a href="/">Volver a novasanchez.com</a></p>
+      </nav>
 
       <footer>
         <p>
@@ -529,13 +666,97 @@ const ogImage = new URL("/og.png", Astro.site).href;
       code {
         font-family: inherit;
       }
-      footer a {
+      /* Links inside running text carry a visible underline, not only a
+         color change: WCAG 1.4.1 asks that color is never the sole cue. */
+      footer a,
+      .suite-home a {
         color: var(--terra);
-        text-decoration: none;
-        border-bottom: 1px solid transparent;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        text-decoration-color: color-mix(in srgb, var(--terra) 55%, transparent);
       }
-      footer a:hover {
-        border-bottom-color: var(--terra);
+      footer a:hover,
+      .suite-home a:hover {
+        text-decoration-color: var(--terra);
+      }
+      .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--brown);
+        margin-bottom: 0.5rem;
+      }
+      .breadcrumb a {
+        color: var(--brown);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .breadcrumb a:hover {
+        color: var(--terra);
+      }
+      /* The h1 carries the brand and the search phrase together, so the
+         heading describes the page and not only its name. */
+      .h1-brand {
+        display: block;
+      }
+      .h1-sub {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: var(--brown);
+        margin-top: 0.4rem;
+      }
+      .about {
+        margin-top: 3.5rem;
+      }
+      .about p {
+        max-width: 68ch;
+      }
+      .about-list {
+        padding-left: 1.2rem;
+        max-width: 68ch;
+      }
+      .about-list li {
+        margin-bottom: 0.5rem;
+      }
+      .about code {
+        background: var(--codebg);
+        padding: 0.05rem 0.3rem;
+        border-radius: 4px;
+      }
+      .suite-nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .suite-nav li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.8rem;
+      }
+      .suite-nav li a {
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent);
+      }
+      .suite-nav li a:hover {
+        color: var(--terra);
+        text-decoration-color: var(--terra);
+      }
+      .suite-nav li span {
+        color: var(--brown);
+        font-size: 0.9rem;
+      }
+      .suite-home {
+        margin-top: 1rem;
+        font-size: 0.9rem;
       }
       .suite {
         margin-top: 0.9rem;
